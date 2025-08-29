@@ -1,0 +1,22 @@
+{
+    "comments": {
+        "lineComment": {
+            "comment": ";"
+        },
+    },
+    "autoClosingPairs": [
+        {
+            "open": "\"",
+            "close": "\"",
+            "notIn": [
+                "string"
+            ]
+        },
+    ],
+    "surroundingPairs": [
+        [
+            "\"",
+            "\""
+        ],
+    ]
+}

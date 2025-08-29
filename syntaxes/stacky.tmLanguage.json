@@ -1,0 +1,127 @@
+{
+  "name": "Stacky",
+  "scopeName": "source.stacky",
+  "patterns": [
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#label"
+    },
+    {
+      "include": "#constant"
+    },
+    {
+      "include": "#command"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#variable"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "patterns": [
+        {
+          "name": "comment.line.semicolon.stacky",
+          "match": ";.*$"
+        }
+      ]
+    },
+    "label": {
+      "patterns": [
+        {
+          "name": "entity.name.label.stacky",
+          "match": "^[a-zA-Z_][a-zA-Z0-9_]*:"
+        },
+        {
+          "name": "entity.name.label.goto.stacky",
+          "match": "(?<=\\bgoto\\s)[a-zA-Z_][a-zA-Z0-9_]*"
+        },
+        {
+          "name": "entity.name.label.br.stacky",
+          "match": "(?<=\\bbr\\s)[a-zA-Z_][a-zA-Z0-9_]*"
+        }
+      ]
+    },
+    "command": {
+      "patterns": [
+        {
+          "name": "keyword.stacky",
+          "match": "\\b(convert|store|load|push|pop|eq|ne|lt|le|gt|ge|br|goto|print|println|read|add|sub|mul|div|mod|dup|len|and|or|not|xor|shl|shr|rotl|rotr|clz|ctz|min|max|abs|sign|ceil|floor|trunc|sqrt|pow|sin|cos|tan|asin|acos|atan|sinh|cosh|tanh|asinh|acosh|atanh|exp|log|getarg|assert|error|exit)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.stacky",
+          "match": "\\b(?:string|int|float|ptr|bool|nil)\\b"
+        }
+      ]
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.hex.stacky",
+          "match": "\\b0[xX][0-9a-fA-F]+\\b"
+        },
+        {
+          "name": "constant.numeric.binary.stacky",
+          "match": "\\b0[bB][01]+\\b"
+        },
+        {
+          "name": "constant.numeric.float.scientific.stacky",
+          "match": "\\b\\d+(\\.\\d+)?[eE][+-]?\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.float.stacky",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.integer.stacky",
+          "match": "\\b\\d+\\b"
+        }
+      ]
+    },
+    "constant": {
+      "patterns": [
+        {
+          "name": "constant.language.stacky",
+          "match": "\\b(?:true|false|nil)\\b"
+        }
+      ]
+    },
+    "string": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.stacky",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.stacky",
+              "match": "\\."
+            }
+          ]
+        }
+      ]
+    },
+    "variable": {
+      "patterns": [
+        {
+          "name": "variable.other.stacky",
+          "match": "\\b[a-zA-Z_][a-zA-Z0-9_]*\\b"
+        }
+      ]
+    }
+  }
+}
